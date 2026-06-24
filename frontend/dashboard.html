@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — SkillSwap</title>
+  <meta name="description" content="Browse the SkillSwap community, search for skills, and find your perfect skill exchange partner." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="dashboard-page">
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">🤝</span>
+        <span class="logo-text">SkillSwap</span>
+      </a>
+      <div class="nav-links">
+        <a href="dashboard.html" class="nav-link active">Browse</a>
+        <div id="authButtons">
+          <a href="login.html" class="btn btn-outline" id="loginNavBtn">Login</a>
+          <a href="login.html?mode=register" class="btn btn-primary" id="registerNavBtn">Get Started</a>
+        </div>
+        <div id="userMenu" style="display:none;" class="user-menu">
+          <a href="profile.html" class="btn btn-outline" id="profileNavBtn">My Profile</a>
+          <button class="btn btn-ghost" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Dashboard Header -->
+  <div class="dashboard-header">
+    <div class="container">
+      <h1 class="dashboard-title">Discover Skills</h1>
+      <p class="dashboard-subtitle">Find people in your community ready to teach and learn</p>
+
+      <!-- Search Bar -->
+      <div class="search-container">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search by skill, name, or city..." />
+          <button class="btn btn-primary" id="searchBtn" onclick="searchUsers()">Search</button>
+        </div>
+      </div>
+
+      <!-- Category Filters -->
+      <div class="filter-chips" id="filterChips">
+        <button class="chip active" onclick="filterByCategory('', this)">All</button>
+        <button class="chip" onclick="filterByCategory('Technology', this)">💻 Tech</button>
+        <button class="chip" onclick="filterByCategory('Music', this)">🎵 Music</button>
+        <button class="chip" onclick="filterByCategory('Arts & Crafts', this)">🎨 Arts</button>
+        <button class="chip" onclick="filterByCategory('Cooking', this)">🍳 Cooking</button>
+        <button class="chip" onclick="filterByCategory('Language', this)">🌐 Language</button>
+        <button class="chip" onclick="filterByCategory('Sports', this)">⚽ Sports</button>
+        <button class="chip" onclick="filterByCategory('Business', this)">💼 Business</button>
+        <button class="chip" onclick="filterByCategory('Health', this)">🏥 Health</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Users Grid -->
+  <main class="dashboard-main">
+    <div class="container">
+      <div class="results-bar">
+        <span id="resultsCount" class="results-count">Loading...</span>
+        <button class="btn btn-primary btn-sm" onclick="window.location.href='profile.html'" id="addProfileBtn" style="display:none;">+ Update My Skills</button>
+      </div>
+      <div class="users-grid" id="usersGrid">
+        <!-- User cards injected here -->
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Loading community members...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — SkillSwap</title>
+  <meta name="description" content="Manage your SkillSwap profile. Update your teaching and learning skills, bio, and contact info." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="profile-page">
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">🤝</span>
+        <span class="logo-text">SkillSwap</span>
+      </a>
+      <div class="nav-links">
+        <a href="dashboard.html" class="nav-link">Browse</a>
+        <button class="btn btn-ghost" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="profile-main">
+    <div class="container">
+
+      <!-- Profile Header -->
+      <div class="profile-header-card" id="profileHeaderCard">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar" id="profileAvatar">?</div>
+          <div class="avatar-badge" id="availBadge">Available</div>
+        </div>
+        <div class="profile-info">
+          <h1 class="profile-name" id="profileName">Loading...</h1>
+          <div class="profile-meta">
+            <span id="profileCity">📍 —</span>
+            <span id="profileEmail">✉️ —</span>
+          </div>
+          <p class="profile-bio" id="profileBio">—</p>
+        </div>
+        <button class="btn btn-primary" onclick="openEditModal()" id="editProfileBtn">✏️ Edit Profile</button>
+      </div>
+
+      <!-- Skills Section -->
+      <div class="skills-section">
+        <!-- Teach Skills -->
+        <div class="skills-card">
+          <div class="skills-card-header">
+            <h2>🎓 Skills I Can Teach</h2>
+            <button class="btn btn-sm btn-outline" onclick="openAddSkillModal('teach')">+ Add Skill</button>
+          </div>
+          <div class="skills-list" id="teachSkillsList">
+            <p class="empty-skills">No teaching skills added yet.</p>
+          </div>
+        </div>
+
+        <!-- Learn Skills -->
+        <div class="skills-card">
+          <div class="skills-card-header">
+            <h2>📚 Skills I Want to Learn</h2>
+            <button class="btn btn-sm btn-outline" onclick="openAddSkillModal('learn')">+ Add Skill</button>
+          </div>
+          <div class="skills-list" id="learnSkillsList">
+            <p class="empty-skills">No learning skills added yet.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editModal" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Edit Profile</h3>
+        <button class="modal-close" onclick="closeEditModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="editError" class="alert alert-error" style="display:none;"></div>
+        <div id="editSuccess" class="alert alert-success" style="display:none;"></div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="editName" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">City</label>
+          <input type="text" id="editCity" class="form-input" placeholder="e.g., Mumbai" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Bio</label>
+          <textarea id="editBio" class="form-input form-textarea" rows="3" placeholder="Tell the community about yourself..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Contact Email (public)</label>
+          <input type="email" id="editContactEmail" class="form-input" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone (optional)</label>
+          <input type="text" id="editPhone" class="form-input" placeholder="+91 xxxxx xxxxx" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">
+            <input type="checkbox" id="editAvailable" />
+            Available for skill exchange
+          </label>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeEditModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveProfile()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Skill Modal -->
+  <div class="modal-overlay" id="addSkillModal" style="display:none;">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="addSkillModalTitle">Add Skill</h3>
+        <button class="modal-close" onclick="closeSkillModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label">Skill Name</label>
+          <input type="text" id="skillNameInput" class="form-input" placeholder="e.g., Python, Guitar, Cooking..." />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select id="skillCategoryInput" class="form-input form-select">
+            <option value="Technology">💻 Technology</option>
+            <option value="Music">🎵 Music</option>
+            <option value="Arts & Crafts">🎨 Arts & Crafts</option>
+            <option value="Cooking">🍳 Cooking</option>
+            <option value="Language">🌐 Language</option>
+            <option value="Sports">⚽ Sports</option>
+            <option value="Business">💼 Business</option>
+            <option value="Education">🎓 Education</option>
+            <option value="Health">🏥 Health</option>
+            <option value="Other">✨ Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" onclick="closeSkillModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="addSkill()">Add Skill</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Register — SkillSwap</title>
+  <meta name="description" content="Login or create your SkillSwap account to start exchanging skills with your community." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <!-- Left Panel -->
+    <div class="auth-left">
+      <a href="index.html" class="nav-logo" style="margin-bottom:2rem; display:inline-flex;">
+        <span class="logo-icon">🤝</span>
+        <span class="logo-text">SkillSwap</span>
+      </a>
+      <div class="auth-orb auth-orb-1"></div>
+      <div class="auth-orb auth-orb-2"></div>
+      <h2 class="auth-left-title">Exchange Skills,<br /><span class="gradient-text">Build Community</span></h2>
+      <p class="auth-left-sub">Join hundreds of people teaching and learning from each other — completely free.</p>
+      <div class="auth-features">
+        <div class="auth-feature"><span>✅</span> 100% Free — No money involved</div>
+        <div class="auth-feature"><span>🔒</span> Secure & Private</div>
+        <div class="auth-feature"><span>🌍</span> Connect with your city</div>
+        <div class="auth-feature"><span>🎓</span> Learn any skill you want</div>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="auth-right">
+      <!-- Tab Toggle -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab" onclick="showLogin()">Login</button>
+        <button class="auth-tab" id="registerTab" onclick="showRegister()">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <div class="auth-form" id="loginForm">
+        <h3 class="form-title">Welcome Back! 👋</h3>
+        <p class="form-subtitle">Log in to continue your skill journey</p>
+        <div id="loginError" class="alert alert-error" style="display:none;"></div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="loginEmail" class="form-input" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="loginPassword" class="form-input" placeholder="Your password" />
+        </div>
+        <button class="btn btn-primary btn-full" id="loginBtn" onclick="handleLogin()">
+          Login to SkillSwap
+        </button>
+        <p class="form-switch">Don't have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+      </div>
+
+      <!-- Register Form -->
+      <div class="auth-form" id="registerForm" style="display:none;">
+        <h3 class="form-title">Join SkillSwap! 🚀</h3>
+        <p class="form-subtitle">Create your free account and start swapping skills</p>
+        <div id="registerError" class="alert alert-error" style="display:none;"></div>
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="regName" class="form-input" placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="regEmail" class="form-input" placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">City</label>
+          <input type="text" id="regCity" class="form-input" placeholder="e.g., Mumbai, Delhi, Bangalore" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="regPassword" class="form-input" placeholder="At least 6 characters" />
+        </div>
+        <button class="btn btn-primary btn-full" id="registerBtn" onclick="handleRegister()">
+          Create My Account
+        </button>
+        <p class="form-switch">Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Check if register mode from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('mode') === 'register') showRegister();
+
+    function showLogin() {
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('registerForm').style.display = 'none';
+      document.getElementById('loginTab').classList.add('active');
+      document.getElementById('registerTab').classList.remove('active');
+    }
+
+    function showRegister() {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('registerForm').style.display = 'block';
+      document.getElementById('loginTab').classList.remove('active');
+      document.getElementById('registerTab').classList.add('active');
+    }
+  </script>
+</body>
+</html>
